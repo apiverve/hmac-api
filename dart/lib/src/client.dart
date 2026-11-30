@@ -53,6 +53,8 @@ final _formatPatterns = {
 /// * [secret] (required) - The secret key for HMAC generation
 /// * [algorithm] - Hash algorithm to use
 /// * [encoding] - Output encoding format
+/// * [secretEncoding] - How the secret is encoded. Use base64 for Svix / Standard Webhooks keys (a leading whsec_ is stripped) and hex for binary keys such as chained AWS SigV4 keys. Stripe and GitHub secrets are plain utf8, whsec_ prefix included
+/// * [signature] - Optional signature received with a webhook. When sent, the response adds matches (timing-safe compare in the chosen encoding). Prefixes like sha256=, v1, and Svix space-separated lists are accepted
 class HmacClient {
   final String apiKey;
   final String baseUrl;
@@ -64,6 +66,8 @@ class HmacClient {
     'secret': ValidationRule(type: 'string', required: true),
     'algorithm': ValidationRule(type: 'string', required: false),
     'encoding': ValidationRule(type: 'string', required: false),
+    'secretEncoding': ValidationRule(type: 'string', required: false),
+    'signature': ValidationRule(type: 'string', required: false),
   };
 
   HmacClient(this.apiKey, {
