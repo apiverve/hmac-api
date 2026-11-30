@@ -70,7 +70,9 @@ namespace APIVerve.API.HMACGenerator
             { "message", new ValidationRule { Type = "string", Required = true } },
             { "secret", new ValidationRule { Type = "string", Required = true } },
             { "algorithm", new ValidationRule { Type = "string", Required = false } },
-            { "encoding", new ValidationRule { Type = "string", Required = false } }
+            { "encoding", new ValidationRule { Type = "string", Required = false } },
+            { "secretEncoding", new ValidationRule { Type = "string", Required = false } },
+            { "signature", new ValidationRule { Type = "string", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>
