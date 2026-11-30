@@ -37,7 +37,9 @@ class Client
         'message' => ['type' => 'string', 'required' => true],
         'secret' => ['type' => 'string', 'required' => true],
         'algorithm' => ['type' => 'string', 'required' => false],
-        'encoding' => ['type' => 'string', 'required' => false]
+        'encoding' => ['type' => 'string', 'required' => false],
+        'secretEncoding' => ['type' => 'string', 'required' => false],
+        'signature' => ['type' => 'string', 'required' => false]
     ];
 
     /**
