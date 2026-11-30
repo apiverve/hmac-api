@@ -27,7 +27,9 @@ class HmacAPIClient:
         "message": {"type": "string", "required": True},
         "secret": {"type": "string", "required": True},
         "algorithm": {"type": "string", "required": False, "default": "sha256"},
-        "encoding": {"type": "string", "required": False, "default": "hex"}
+        "encoding": {"type": "string", "required": False, "default": "hex"},
+        "secretEncoding": {"type": "string", "required": False, "default": "utf8"},
+        "signature": {"type": "string", "required": False}
     }
 
     # Format validation patterns
