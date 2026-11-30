@@ -30,7 +30,7 @@ class hmacWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/hmac';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"message":{"type":"string","required":true},"secret":{"type":"string","required":true},"algorithm":{"type":"string","required":false,"default":"sha256"},"encoding":{"type":"string","required":false,"default":"hex"}};
+        this.validationRules = {"message":{"type":"string","required":true},"secret":{"type":"string","required":true},"algorithm":{"type":"string","required":false,"default":"sha256"},"encoding":{"type":"string","required":false,"default":"hex"},"secretEncoding":{"type":"string","required":false,"default":"utf8"},"signature":{"type":"string","required":false}};
     }
 
     /**
